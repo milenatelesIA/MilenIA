@@ -1,0 +1,257 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.np{--np-navy:#0F2B4C;--np-blue:#1E5A96;--np-sky:#5B9BD5;--np-gold:#B8923A;display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.np-head{border-left:4px solid var(--np-blue);padding-left:var(--cds-pad-md)}
+.np-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.np-head p{margin:0;color:var(--color-fg-muted);max-width:68ch}
+.np-head b{color:var(--color-fg)}
+.np-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.np-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.np-card h2{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.np-card .np-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md)}
+.np-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:44px;line-height:1;font-variant-numeric:tabular-nums;min-height:44px;display:block}
+.np-kpi-nps .np-big{color:var(--np-blue);font-size:56px}
+.np-lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:8px}
+.np-ok{color:var(--color-ok)}.np-warn{color:var(--color-fg-muted)}.np-bad{color:var(--color-bad)}
+.np-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.np-chart{position:relative;min-height:220px}
+.np-chart svg{display:block;width:100%}
+.np-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.np-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.np-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.np-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.np-bars{display:grid;gap:10px;min-height:120px}
+.np-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:var(--cds-font-size-caption)}
+.np-bar .np-track{grid-column:1/-1;height:8px;background:var(--color-bg);border-radius:9px;overflow:hidden}
+.np-bar .np-fill{height:100%;background:var(--np-sky);border-radius:9px}
+.np-scroll{overflow-x:auto}
+.np table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.np th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);border-bottom:1px solid var(--color-border-line);padding:8px 10px;white-space:nowrap}
+.np td{border-bottom:1px solid var(--color-border-line);padding:8px 10px;vertical-align:top}
+.np td.np-n,.np th.np-n{text-align:right}
+.np tr.np-area td{font-weight:var(--cds-font-weight-medium)}
+.np tr.np-geral td{font-weight:var(--cds-font-weight-medium);background:var(--color-bg)}
+.np tr.np-turma td:first-child{padding-left:26px;color:var(--color-fg-muted)}
+.np-coms td{min-width:140px;max-width:320px}
+.np-coms td.np-n{min-width:0}
+.np-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.np-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.np details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+</style>
+
+<div class="np">
+  <header class="np-head" id="topo">
+    <h1>Painel NPS · EssêncIA Médica</h1>
+    <p data-read lang="pt-BR">O NPS geral está em <b data-draw="npsTxt" data-source="kpis" data-field="nps" data-row="0">—</b>, <span data-draw="zona">—</span>, com <b data-draw="nTxt" data-source="kpis" data-field="respostas" data-row="0">—</b> respostas até agora.</p>
+  </header>
+
+  <section class="np-kpis" id="indicadores" data-fetchpriority="high">
+    <div class="np-card np-kpi-nps" id="kpi-nps" data-embeddable>
+      <h2>NPS geral</h2><p class="np-sub">Todas as turmas, desde o início</p>
+      <span class="np-big dash-skeleton" data-draw="kNps" data-source="kpis" data-field="nps" data-row="0">—</span>
+      <div class="np-lab">De −100 a +100. Acima de 75 é excelente.</div>
+    </div>
+    <div class="np-card" id="kpi-respostas">
+      <h2>Respostas</h2><p class="np-sub">Total recebido</p>
+      <span class="np-big dash-skeleton" data-draw="kN" data-source="kpis" data-field="respostas" data-row="0">—</span>
+    </div>
+    <div class="np-card" id="kpi-promotores">
+      <h2>Promotores</h2><p class="np-sub">Notas 9 e 10</p>
+      <span class="np-big np-ok dash-skeleton" data-draw="kP" data-source="kpis" data-field="promotores" data-row="0">—</span>
+    </div>
+    <div class="np-card" id="kpi-neutros">
+      <h2>Neutros</h2><p class="np-sub">Notas 7 e 8</p>
+      <span class="np-big np-warn dash-skeleton" data-draw="kNe" data-source="kpis" data-field="neutros" data-row="0">—</span>
+    </div>
+    <div class="np-card" id="kpi-detratores">
+      <h2>Detratores</h2><p class="np-sub">Notas 0 a 6</p>
+      <span class="np-big np-bad dash-skeleton" data-draw="kD" data-source="kpis" data-field="detratores" data-row="0">—</span>
+    </div>
+  </section>
+
+  <section class="np-two">
+    <div class="np-card" id="distribuicao" data-embeddable>
+      <h2>Como as notas se distribuem</h2><p class="np-sub">Número de respostas por nota, de 0 a 10</p>
+      <div class="np-chart" data-draw="dist" data-source="dist"></div>
+      <div class="np-legend"><span><i style="background:var(--color-bad)"></i>Detratores (0–6)</span><span><i style="background:var(--cds-chart-muted)"></i>Neutros (7–8)</span><span><i style="background:var(--color-ok)"></i>Promotores (9–10)</span></div>
+    </div>
+    <div class="np-card" id="interesses" data-embeddable>
+      <h2>O que querem aprender a seguir</h2><p class="np-sub">Temas marcados, em número de respostas</p>
+      <div class="np-bars" data-draw="ints" data-source="interesses"></div>
+    </div>
+  </section>
+
+  <section class="np-card" id="por-turma" data-embeddable>
+    <h2>NPS por área e turma</h2><p class="np-sub">Pilares avaliados de 1 a 5. Turmas sem respostas não aparecem.</p>
+    <div class="np-scroll">
+      <table data-source="grupos" data-row-key="grupo">
+        <thead><tr><th data-field="grupo">Grupo</th><th class="np-n" data-field="respostas">Respostas</th><th class="np-n" data-field="nps">NPS</th><th class="np-n" data-field="conteudo">Conteúdo</th><th class="np-n" data-field="encontros">Encontros</th><th class="np-n" data-field="comunidade">Comunidade</th><th class="np-n" data-field="materiais">Materiais</th></tr></thead>
+        <tbody data-draw="grupos"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="np-card" id="comentarios" data-embeddable>
+    <h2>O que os alunos disseram</h2><p class="np-sub">Respostas mais recentes primeiro. A coluna Depoimento mostra quem autorizou o uso.</p>
+    <div class="np-scroll">
+      <table class="np-coms" data-source="respostas" data-row-key="Data">
+        <thead><tr><th data-field="Data">Data</th><th data-field="Área">Área</th><th data-field="Turma">Turma</th><th data-field="Nome">Nome</th><th class="np-n" data-field="Nota (0-10)">Nota</th><th data-field="Por quê">Por quê</th><th data-field="O que ainda aplica">O que ainda aplica</th><th data-field="Maior transformação">Maior transformação</th><th data-field="O que melhorar">O que melhorar</th><th data-field="Depoimento">Depoimento</th></tr></thead>
+        <tbody data-draw="coms"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Como o NPS é calculado</summary>
+    <p data-read lang="pt-BR">NPS é a porcentagem de promotores (notas 9 e 10) menos a porcentagem de detratores (notas 0 a 6). Os neutros (7 e 8) contam no total, mas não somam nem subtraem. Abaixo de 0 pede atenção, de 0 a 50 é bom, de 50 a 75 é muito bom e acima de 75 é excelente.</p>
+  </details>
+</div>
+
+<script>
+{
+const PIL = [['conteudo','Conteúdo'],['encontros','Encontros ao vivo'],['comunidade','Comunidade'],['materiais','Materiais e ferramentas']];
+const nota = r => r['Nota (0-10)'];
+const valid = rows => rows.filter(r => typeof nota(r) === 'number' && !isNaN(nota(r)));
+const npsOf = rows => { const t = rows.length; if (!t) return null; const p = rows.filter(r => nota(r) >= 9).length, d = rows.filter(r => nota(r) <= 6).length; return Math.round((p - d) / t * 100); };
+
+dash.loader('respostas', {
+  description: 'Lê a aba Respostas: a primeira linha dá os nomes das colunas, e a nota e os pilares viram números.',
+  fn: ({answer}) => {
+    const a = answer && answer.content ? answer.content : answer;
+    if (a && a.error) throw new Error(a.error.message || String(a.error));
+    const v = (a && a.values) || [];
+    if (!v.length) throw new Error('A aba Respostas não trouxe nenhuma linha.');
+    const [h, ...linhas] = v;
+    const nums = ['Nota (0-10)', 'Conteúdo', 'Encontros ao vivo', 'Comunidade', 'Materiais e ferramentas'];
+    const rows = linhas.filter(x => x.some(c => String(c).trim() !== '')).map(x => {
+      const o = {};
+      h.forEach((k, i) => { o[k] = x[i] == null ? '' : x[i]; });
+      nums.forEach(k => { const s = String(o[k]).replace(',', '.').trim(); o[k] = s === '' || isNaN(+s) ? null : +s; });
+      return o;
+    });
+    return {columns: h, rows};
+  }
+});
+
+dash.calc('kpis', {
+  inputs: ['respostas'], title: 'Indicadores gerais',
+  description: 'NPS, total de respostas e a parte de promotores, neutros e detratores, em porcentagem.',
+  fn: (respostas) => {
+    const r = valid(respostas), t = r.length;
+    const pct = f => t ? Math.round(r.filter(f).length / t * 100) : null;
+    return [{respostas: t, nps: npsOf(r), promotores: pct(x => nota(x) >= 9), neutros: pct(x => nota(x) >= 7 && nota(x) <= 8), detratores: pct(x => nota(x) <= 6)}];
+  }
+});
+
+dash.calc('dist', {
+  inputs: ['respostas'], title: 'Respostas por nota',
+  description: 'Quantas pessoas deram cada nota, de 0 a 10.',
+  fn: (respostas) => { const r = valid(respostas); return Array.from({length: 11}, (_, n) => ({nota: n, respostas: r.filter(x => nota(x) === n).length})); }
+});
+
+dash.calc('interesses', {
+  inputs: ['respostas'], title: 'Temas de interesse',
+  description: 'Quantas respostas marcaram cada tema para próximos cursos.',
+  fn: (respostas) => {
+    const c = new Map();
+    respostas.forEach(r => String(r['Interesses futuros'] || '').split(',').map(s => s.trim()).filter(Boolean).forEach(t => c.set(t, (c.get(t) || 0) + 1)));
+    return [...c].map(([tema, n]) => ({tema, respostas: n})).sort((a, b) => b.respostas - a.respostas);
+  }
+});
+
+dash.calc('grupos', {
+  inputs: ['respostas'], title: 'NPS por área e turma',
+  description: 'NPS e médias dos pilares para o geral, para cada área e para cada turma com respostas.',
+  fn: (respostas) => {
+    const r = valid(respostas);
+    const avg = (rows, col) => { const v = rows.map(x => x[col]).filter(n => typeof n === 'number'); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; };
+    const linha = (grupo, nivel, rows) => ({grupo, nivel, respostas: rows.length, nps: npsOf(rows), conteudo: avg(rows, 'Conteúdo'), encontros: avg(rows, 'Encontros ao vivo'), comunidade: avg(rows, 'Comunidade'), materiais: avg(rows, 'Materiais e ferramentas')});
+    const out = [linha('Geral', 'geral', r)];
+    const ord = t => { const m = /(\d+)/.exec(t); return m ? +m[1] : 999; };
+    [...new Set(r.map(x => x['Área']))].sort().forEach(area => {
+      const ra = r.filter(x => x['Área'] === area);
+      out.push(linha(area, 'area', ra));
+      [...new Set(ra.map(x => x['Turma']))].sort((a, b) => ord(a) - ord(b)).forEach(t => out.push(linha(area + ' · ' + t, 'turma', ra.filter(x => x['Turma'] === t))));
+    });
+    return out;
+  }
+});
+
+const fmtNps = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
+const one = (id, f) => { const d = dash.data(id); return d.status === 'ok' && d.data && d.data[0] ? f(d.data[0]) : '—'; };
+const unskel = (el, id) => { if (dash.data(id).status !== 'loading') el.classList.remove('dash-skeleton'); };
+[['kNps', r => fmtNps(r.nps)], ['kN', r => String(r.respostas)], ['kP', r => r.promotores == null ? '—' : r.promotores + '%'], ['kNe', r => r.neutros == null ? '—' : r.neutros + '%'], ['kD', r => r.detratores == null ? '—' : r.detratores + '%'], ['npsTxt', r => fmtNps(r.nps)], ['nTxt', r => String(r.respostas)]]
+  .forEach(([name, f]) => dash.draw(name, el => { el.textContent = one('kpis', f); unskel(el, 'kpis'); }));
+
+dash.draw('zona', el => {
+  const v = one('kpis', r => r.nps);
+  el.textContent = v === '—' || v == null ? 'ainda sem respostas' : v >= 75 ? 'na zona de excelência' : v >= 50 ? 'na zona de qualidade' : v >= 0 ? 'na zona de aperfeiçoamento' : 'na zona crítica';
+});
+
+dash.draw('dist', el => {
+  const d = dash.data('dist');
+  if (d.status === 'error') { el.innerHTML = '<p class="np-err">Não foi possível carregar as notas.</p>'; return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  el.textContent = '';
+  const w = el.clientWidth || 320, h = 200, m = {t: 16, r: 6, b: 24, l: 6};
+  const x = d3.scaleBand().domain(d.data.map(r => r.nota)).range([m.l, w - m.r]).padding(0.2);
+  const max = d3.max(d.data, r => r.respostas) || 1;
+  const y = d3.scaleLinear().domain([0, max]).range([h - m.b, m.t]);
+  const cor = n => n >= 9 ? 'var(--color-ok)' : n >= 7 ? 'var(--cds-chart-muted)' : 'var(--color-bad)';
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', 'Barras com o número de respostas para cada nota de 0 a 10');
+  const tip = d3.select(el).append('div').attr('class', 'np-tip').style('opacity', 0);
+  svg.selectAll('rect').data(d.data).join('rect').attr('x', r => x(r.nota)).attr('width', x.bandwidth()).attr('y', r => y(r.respostas)).attr('height', r => Math.max(0, y(0) - y(r.respostas))).attr('rx', 3).style('fill', r => cor(r.nota))
+    .on('pointermove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.style('opacity', 1).style('left', Math.min(px + 10, w - 120) + 'px').style('top', (py - 30) + 'px').text(`Nota ${r.nota}: ${r.respostas} resposta${r.respostas === 1 ? '' : 's'}`); })
+    .on('pointerleave', () => tip.style('opacity', 0));
+  svg.selectAll('text.v').data(d.data.filter(r => r.respostas)).join('text').attr('class', 'v').attr('x', r => x(r.nota) + x.bandwidth() / 2).attr('y', r => y(r.respostas) - 4).attr('text-anchor', 'middle').text(r => r.respostas);
+  svg.selectAll('text.n').data(d.data).join('text').attr('class', 'n').attr('x', r => x(r.nota) + x.bandwidth() / 2).attr('y', h - 6).attr('text-anchor', 'middle').text(r => r.nota);
+});
+
+dash.draw('ints', el => {
+  const d = dash.data('interesses');
+  if (d.status === 'error') { el.innerHTML = '<p class="np-err">Não foi possível carregar os interesses.</p>'; return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  el.textContent = '';
+  if (!d.data.length) { d3.select(el).append('p').attr('class', 'np-empty').text('Ninguém marcou temas ainda.'); return; }
+  const max = d3.max(d.data, r => r.respostas) || 1;
+  d.data.forEach((r, i) => {
+    const row = d3.select(el).append('div').attr('class', 'np-bar');
+    row.append('span').text(r.tema);
+    row.append('b').attr('data-source', 'interesses').attr('data-field', 'respostas').attr('data-row', i).text(r.respostas);
+    row.append('div').attr('class', 'np-track').append('div').attr('class', 'np-fill').style('width', (r.respostas / max * 100) + '%');
+  });
+});
+
+const n1 = v => v == null ? '—' : String(v).replace('.', ',');
+dash.draw('grupos', el => {
+  const d = dash.data('grupos');
+  el.textContent = '';
+  if (d.status === 'error') { d3.select(el).append('tr').append('td').attr('colspan', 7).attr('class', 'np-err').text('Não foi possível carregar a tabela.'); return; }
+  if (d.status !== 'ok') return;
+  d.data.forEach(r => {
+    const tr = d3.select(el).append('tr').attr('class', 'np-' + r.nivel);
+    tr.append('td').text(r.nivel === 'turma' ? r.grupo.split(' · ').slice(1).join(' · ') : r.grupo);
+    tr.append('td').attr('class', 'np-n').text(r.respostas);
+    tr.append('td').attr('class', 'np-n').text(fmtNps(r.nps));
+    PIL.forEach(([k]) => tr.append('td').attr('class', 'np-n').text(n1(r[k])));
+    tr.attr('data-key', encodeURIComponent(r.grupo));
+  });
+});
+
+dash.draw('coms', el => {
+  const d = dash.data('respostas');
+  el.textContent = '';
+  if (d.status === 'error') { d3.select(el).append('tr').append('td').attr('colspan', 10).attr('class', 'np-err').text('Não foi possível carregar as respostas.'); return; }
+  if (d.status !== 'ok') return;
+  const t = s => { const m = /(\d+)\/(\d+)\/(\d+)\s*(\d+)?:?(\d+)?:?(\d+)?/.exec(String(s)); return m ? Date.UTC(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)) : 0; };
+  const rows = [...d.data].sort((a, b) => t(b['Data']) - t(a['Data']));
+  if (!rows.length) { d3.select(el).append('tr').append('td').attr('colspan', 10).attr('class', 'np-empty').text('Ainda não há respostas. Elas aparecem aqui assim que chegarem na planilha.'); return; }
+  const cols = ['Data', 'Área', 'Turma', 'Nome', 'Nota (0-10)', 'Por quê', 'O que ainda aplica', 'Maior transformação', 'O que melhorar', 'Depoimento'];
+  rows.forEach(r => {
+    const tr = d3.select(el).append('tr');
+    cols.forEach(c => tr.append('td').attr('class', c === 'Nota (0-10)' ? 'np-n' : null).text(r[c] == null || r[c] === '' ? '—' : r[c]));
+  });
+});
+}
+</script>
