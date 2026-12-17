@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa de satisfação · EssêncIA Médica</title>
+<meta name="claude:search" content="Pesquisa de satisfação no formato NPS para alunos de cursos e mentorias. A pessoa escolhe a área e a turma, dá uma nota de 0 a 10, avalia os pilares do curso e deixa comentários, uma pergunta por tela. Visual em azul-marinho e azuis com detalhe dourado, como um formulário estilo Typeform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F0F7FC,#0A1C33);--card:light-dark(#FFFFFF,#102A4A);--ink:light-dark(#14243A,#EAF2FB);
+--muted:light-dark(#5B6B7F,#A9BCD3);--navy:#0F2B4C;--blue:light-dark(#1E5A96,#6FAEE8);--sky:#5B9BD5;
+--line:light-dark(#D3E2F1,#24456D);--gold:light-dark(#A8822E,#D9B45E);--soft:light-dark(#E4EFF9,#16375E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#0B2240,#1E5A96 70%,#3E86C9);color:#fff;padding:28px 16px 84px}
+.wrap{max-width:720px;margin:0 auto;width:100%}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{width:92px;height:auto;background:#fff;border-radius:18px;padding:6px;box-shadow:0 8px 24px #0004;flex:none}
+.brand p{margin:0;font-size:14px;opacity:.85}
+h1{margin:4px 0 0;font-size:clamp(26px,5vw,38px);line-height:1.08;font-weight:800}
+h1 b{color:#E9C979;font-weight:800}
+main{flex:1;padding:0 16px 40px;margin-top:-60px}
+.card{background:var(--card);border-radius:22px;padding:clamp(22px,5vw,40px);box-shadow:0 18px 50px #0f2b4c26;border:1px solid var(--line)}
+.prog{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .35s}
+.step{font-size:13px;color:var(--muted);margin-bottom:22px}
+h2{font-size:clamp(21px,3.6vw,27px);line-height:1.2;margin:0 0 8px;font-weight:700}
+.hint{color:var(--muted);margin:0 0 22px}
+label.f{display:block;font-weight:600;margin:18px 0 8px}
+input[type=text],textarea,select{width:100%;font:16px Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Montserrat,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--sky)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.turmas{display:flex;flex-wrap:wrap;gap:8px}
+.turmas .opt{width:auto;min-width:104px;justify-content:center}
+.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.nps button{aspect-ratio:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px Montserrat,sans-serif;cursor:pointer}
+.nps button:hover{border-color:var(--sky)}
+.nps button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .nps button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#0A1C33}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:520px){.nps{grid-template-columns:repeat(6,minmax(0,1fr))}.nps button{aspect-ratio:auto}}
+.pil{display:grid;gap:14px}
+.pil>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px}
+.pil span{font-weight:600}
+.dots{display:flex;gap:6px}
+.dots button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Montserrat,sans-serif;cursor:pointer}
+.dots button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 26px;border-radius:999px;font:700 16px Montserrat,sans-serif;cursor:pointer;border:0}
+.go{background:var(--navy);color:#fff;margin-left:auto}
+:root[data-theme=dark] .go{background:var(--sky);color:#0A1C33}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.back{background:none;color:var(--blue);padding:0 8px}
+.err{color:#B3261E;font-weight:600;margin-top:14px}
+.done{text-align:center;padding:10px 0}
+.done .seal{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.done h2{font-size:clamp(24px,4vw,32px)}
+.gold{color:var(--gold);font-weight:700}
+.demo{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">
+<img src="{{LOGO}}" alt="Mentoria LIFE · EssêncIA Médica">
+<div><p>EssêncIA Médica · Dra. Milena Teles</p><h1>Sua opinião faz a <b>próxima turma</b> melhor</h1></div>
+</div></header>
+<main><div class="wrap"><div class="card" id="app" aria-live="polite"></div></div></main>
+<footer>Leva cerca de 3 minutos. Suas respostas são usadas só para melhorar os cursos.</footer>
+<script>
+{
+// Ajuste aqui as áreas e o número de turmas (igual ao CURSOS do Code.gs).
+const CURSOS = [
+  { area: 'Inteligência Artificial', turmas: 4, sub: 'Mentoria LIFE e treinamentos de IA para médicos' },
+  { area: 'Organização pessoal e gestão do tempo', turmas: 10, sub: 'Organização, produtividade e gestão do tempo' }
+];
+const PILARES = [['conteudo','Conteúdo'],['encontros','Encontros ao vivo'],['comunidade','Comunidade e trocas'],['materiais','Materiais e ferramentas']];
+const INTERESSES = ['IA aplicada à prática médica','Organização pessoal e produtividade','Comunicação e soft skills','Estilo de vida saudável','Life design e carreira'];
+
+const hot = self.claude && self.claude.hot;
+const novo = () => ({ i:0, area:'', turma:'', nome:'', nota:null, porque:'', pilares:{}, aplica:'', transformacao:'', melhorar:'', depoimento:'', nomeDep:'', interesses:[], enviado:false });
+let s = novo();
+const app = document.getElementById('app');
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const curso = () => CURSOS.find(c => c.area === s.area);
+const ondeAprendeu = () => s.area ? 'no curso de ' + s.area : 'no curso';
+
+const PASSOS = [
+  { ok: () => s.area && s.turma, html: () => `
+    <h2>Qual formação você fez com a gente?</h2><p class="hint">Escolha a área e depois a sua turma.</p>
+    <div class="opts">${CURSOS.map(c => `<button class="opt" data-area="${esc(c.area)}" aria-pressed="${s.area===c.area}"><span>${esc(c.area)}<small>${esc(c.sub)}</small></span></button>`).join('')}</div>
+    ${curso() ? `<label class="f">Qual foi a sua turma?</label><div class="turmas">${Array.from({length:curso().turmas},(_,k)=>'Turma '+(k+1)).map(t=>`<button class="opt" data-turma="${t}" aria-pressed="${s.turma===t}">${t}</button>`).join('')}<button class="opt" data-turma="Não lembro" aria-pressed="${s.turma==='Não lembro'}">Não lembro</button></div>` : ''}
+    <label class="f" for="nome">Seu nome <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+    <input type="text" id="nome" data-k="nome" value="${esc(s.nome)}" autocomplete="name">` },
+  { ok: () => s.nota !== null, html: () => `
+    <h2>De 0 a 10, o quanto você recomendaria esta formação a um colega ou amigo?</h2><p class="hint">Pense ${esc(ondeAprendeu())}, ${esc(s.turma.toLowerCase())}.</p>
+    <div class="nps">${[...Array(11).keys()].map(n=>`<button data-nota="${n}" aria-pressed="${s.nota===n}" aria-label="Nota ${n}">${n}</button>`).join('')}</div>
+    <div class="ends"><span>Nada provável</span><span>Muito provável</span></div>` },
+  { ok: () => true, html: () => {
+    const q = s.nota >= 9 ? 'Que alegria! O que mais fez diferença para você?' : s.nota >= 7 ? 'O que tornaria sua experiência inesquecível?' : 'Obrigada pela sinceridade. O que faltou para ser um 10?';
+    return `<h2>${q}</h2><p class="hint">Escreva livremente: cada palavra é lida com carinho.</p><textarea id="porque" data-k="porque">${esc(s.porque)}</textarea>`; } },
+  { ok: () => PILARES.every(([k]) => s.pilares[k]), html: () => `
+    <h2>Como você avalia cada pilar?</h2><p class="hint">1 = precisa melhorar muito · 5 = excelente</p>
+    <div class="pil">${PILARES.map(([k,n])=>`<div><span>${n}</span><div class="dots" role="group" aria-label="${n}">${[1,2,3,4,5].map(v=>`<button data-pil="${k}" data-v="${v}" class="${s.pilares[k]===v?'on':''}" aria-pressed="${s.pilares[k]===v}">${v}</button>`).join('')}</div></div>`).join('')}</div>` },
+  { ok: () => true, html: () => `
+    <h2>O que você ainda aplica hoje do que aprendeu?</h2><p class="hint">Um hábito, uma ferramenta, um jeito novo de pensar: vale tudo.</p><textarea id="aplica" data-k="aplica">${esc(s.aplica)}</textarea>` },
+  { ok: () => true, html: () => `
+    <h2>Qual foi a sua maior transformação ou resultado concreto?</h2><p class="hint">Se puder, conte um antes e depois.</p><textarea id="transformacao" data-k="transformacao">${esc(s.transformacao)}</textarea>` },
+  { ok: () => true, html: () => `
+    <h2>O que podemos melhorar?</h2><p class="hint">Conteúdo, formato, horários, plataforma… sua crítica constrói a próxima turma.</p><textarea id="melhorar" data-k="melhorar">${esc(s.melhorar)}</textarea>` },
+  { ok: () => s.depoimento && (s.depoimento !== 'Sim, com meu nome' || s.nomeDep.trim()), html: () => `
+    <h2>Podemos usar sua resposta como depoimento?</h2><p class="hint">Só usamos o que você autorizar aqui.</p>
+    <div class="opts">${['Sim, com meu nome','Sim, de forma anônima','Prefiro que não'].map(o=>`<button class="opt" data-dep="${o}" aria-pressed="${s.depoimento===o}">${o}</button>`).join('')}</div>
+    ${s.depoimento==='Sim, com meu nome' ? `<label class="f" for="nomeDep">Como você quer ser identificado(a)?</label><input type="text" id="nomeDep" data-k="nomeDep" value="${esc(s.nomeDep)}" placeholder="Ex.: Dra. Ana Souza, cardiologista">` : ''}` },
+  { ok: () => true, last: true, html: () => `
+    <h2>Quais temas você gostaria de aprofundar com a gente?</h2><p class="hint">Marque quantos quiser.</p>
+    <div class="opts">${INTERESSES.map(o=>`<button class="opt" data-int="${o}" aria-pressed="${s.interesses.includes(o)}">${o}</button>`).join('')}</div>` }
+];
+
+function tela() {
+  if (s.enviado) {
+    app.innerHTML = `<div class="done"><div class="seal"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Obrigada, de coração!</h2><p class="hint">Sua resposta já está com a Dra. Milena e vai ajudar a construir a próxima turma.</p>
+      ${s.nota >= 9 ? `<p>Se fez diferença para você, <span class="gold">indique a EssêncIA Médica</span> a um colega: é o maior presente que um curso pode receber.</p>` : ''}
+      <button class="btn back" id="outra">Enviar outra resposta</button>
+      ${demo ? '<p class="demo">Modo demonstração: nesta prévia a resposta não é gravada na planilha.</p>' : ''}</div>`;
+    return;
+  }
+  const p = PASSOS[s.i];
+  app.innerHTML = `<div class="prog"><i style="width:${(s.i+1)/PASSOS.length*100}%"></i></div><div class="step">Pergunta ${s.i+1} de ${PASSOS.length}</div>
+    ${p.html()}
+    <div class="nav">${s.i ? '<button class="btn back" id="voltar">← Voltar</button>' : ''}<button class="btn go" id="seguir" ${p.ok()?'':'disabled'}>${p.last ? 'Enviar respostas' : 'Continuar →'}</button></div><div class="err" id="err"></div>`;
+}
+function atualizaBotao() { const b = document.getElementById('seguir'); if (b) b.disabled = !PASSOS[s.i].ok(); }
+function salvaHot() { hot && hot.snapshot && hot.snapshot(() => s); }
+
+const demo = !(self.google && google.script && google.script.run);
+function enviar(btn) {
+  const dados = { area:s.area, turma:s.turma, nome:s.nome.trim(), nota:s.nota, porque:s.porque, pilares:s.pilares, aplica:s.aplica, transformacao:s.transformacao, melhorar:s.melhorar,
+    depoimento: s.depoimento + (s.nomeDep.trim() && s.depoimento==='Sim, com meu nome' ? ' — ' + s.nomeDep.trim() : ''), interesses:s.interesses };
+  const fim = () => { s.enviado = true; salvaHot(); tela(); scrollTo(0,0); };
+  if (demo) return fim();
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  google.script.run.withSuccessHandler(fim).withFailureHandler(() => {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('err').textContent = 'Não foi possível enviar agora. Verifique sua conexão e tente de novo.';
+  }).salvarResposta(dados);
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (b.id === 'seguir') { if (PASSOS[s.i].last) return enviar(b); s.i++; tela(); salvaHot(); app.scrollIntoView({block:'start'}); return; }
+  if (b.id === 'voltar') { s.i--; tela(); salvaHot(); return; }
+  if (b.id === 'outra') { s = novo(); tela(); salvaHot(); return; }
+  if (d.area) { if (s.area !== d.area) s.turma = ''; s.area = d.area; }
+  else if (d.turma) s.turma = d.turma;
+  else if (d.nota) { s.nota = +d.nota; }
+  else if (d.pil) s.pilares[d.pil] = +d.v;
+  else if (d.dep) s.depoimento = d.dep;
+  else if (d.int) s.interesses = s.interesses.includes(d.int) ? s.interesses.filter(x => x !== d.int) : [...s.interesses, d.int];
+  else return;
+  tela(); salvaHot();
+  if (d.nota) setTimeout(() => { s.i++; tela(); salvaHot(); }, 280);
+});
+app.addEventListener('input', e => { const k = e.target.dataset.k; if (k) { s[k] = e.target.value; atualizaBotao(); salvaHot(); } });
+
+tela();
+if (hot && hot.ready) hot.ready(d => { if (d && typeof d.i === 'number') { s = Object.assign(novo(), d); tela(); } });
+}
+</script>
+</body>
+</html>
