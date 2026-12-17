@@ -12,7 +12,7 @@ Pesquisa com uma pergunta por tela e as cores da Mentoria LIFE. As respostas vã
 
 ## Passo a passo (cerca de 10 minutos)
 
-1. **Crie a planilha.** Em sheets.new, dê o nome *Pesquisa de satisfação · EssêncIA Médica*.
+1. **Abra a planilha.** Ela já foi criada no seu Drive com as abas *Painel* e *Respostas*: [Pesquisa de satisfação · EssêncIA Médica](https://docs.google.com/spreadsheets/d/1M9rurMobxMtbjPSUIl17Y10TrUUwQYdKvesnUnHxWRA/edit).
 2. **Abra o Apps Script.** No menu da planilha, vá em **Extensões → Apps Script**.
 3. **Cole o código.**
    - No arquivo `Código.gs` que já vem aberto, apague tudo e cole o conteúdo de `apps-script/Code.gs`.
